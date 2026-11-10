@@ -22,6 +22,7 @@ const GUIDE_PART = {
   'digital-vs-analog-arduino': 'pot', 'pwm-explained-analogwrite': 'led', 'arduino-serial-monitor-explained': 'uno', 'pull-up-pull-down-resistors': 'button',
   'resistor-color-code': 'resistor', 'how-to-read-a-schematic': 'diode', 'short-circuits-how-not-to-burn-your-arduino': 'led',
   'millis-vs-delay-arduino': 'led', 'arduino-map-constrain-function': 'pot', 'arduino-variables-data-types': 'uno',
+  'arduino-if-else-statement': 'ldr', 'arduino-for-loop-arrays': 'buzzer', 'arduino-button-debounce': 'button',
 };
 // the component an article's card shows (a file in src/assets/components, copied to /learn/parts/)
 export const thumbOf = (a) => (a.kind === 'project' ? MAIN[a.project] : a.kind === 'component' ? a.image?.replace(/-3d\.jpg$/, '') : GUIDE_PART[a.slug] ?? 'uno');

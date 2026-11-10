@@ -128,7 +128,7 @@ export function render(md, { figure = defaultFigure, lab = defaultLab } = {}) {
     if (/^\|/.test(line)) { // table
       flush();
       const rows = [];
-      for (; i < lines.length && /^\|/.test(lines[i]); i++) rows.push(lines[i].replace(/^\||\|\s*$/g, '').split('|').map((c) => c.trim()));
+      for (; i < lines.length && /^\|/.test(lines[i]); i++) rows.push(lines[i].replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))); // \| = a | inside a cell
       const [head, sep, ...rest] = rows;
       const body = sep && sep.every((c) => /^:?-+:?$/.test(c)) ? rest : [sep, ...rest].filter(Boolean);
       html.push(`<div class="table"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
