@@ -24,6 +24,7 @@ const GUIDE_PART = {
   'millis-vs-delay-arduino': 'led', 'arduino-map-constrain-function': 'pot', 'arduino-variables-data-types': 'uno',
   'arduino-if-else-statement': 'ldr', 'arduino-for-loop-arrays': 'buzzer', 'arduino-button-debounce': 'button',
   'arduino-functions-explained': 'traffic', 'arduino-switch-case': 'rgb', 'arduino-smooth-sensor-readings': 'pot',
+  'arduino-serial-input-parseint': 'uno', 'arduino-eeprom-save-data': 'uno', 'arduino-interrupts-explained': 'button',
 };
 // the component an article's card shows (a file in src/assets/components, copied to /learn/parts/)
 export const thumbOf = (a) => (a.kind === 'project' ? MAIN[a.project] : a.kind === 'component' ? a.image?.replace(/-3d\.jpg$/, '') : GUIDE_PART[a.slug] ?? 'uno');
